@@ -1,21 +1,32 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { HOME_SLIDER_IMAGES } from '../data/architectureData';
+import {
+  ArchitecturalSlide,
+  HOME_SLIDER_IMAGES,
+} from '../data/architectureData';
+
+interface HomeSliderProps {
+  slides?: ArchitecturalSlide[];
+}
 
 const SLIDE_INTERVAL_MS = 6500;
 
-export function HomeSlider() {
+export function HomeSlider({ slides = HOME_SLIDER_IMAGES }: HomeSliderProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [failedSlides, setFailedSlides] = useState<Record<string, boolean>>({});
 
-  const totalSlides = HOME_SLIDER_IMAGES.length;
+  const activeSlides = slides.length > 0 ? slides : HOME_SLIDER_IMAGES;
+  const totalSlides = activeSlides.length;
+  const safeIndex = totalSlides > 0 ? currentIndex % totalSlides : 0;
 
   const goToNext = useCallback(() => {
+    if (totalSlides === 0) return;
     setCurrentIndex((prev) => (prev + 1) % totalSlides);
   }, [totalSlides]);
 
   const goToPrev = useCallback(() => {
+    if (totalSlides === 0) return;
     setCurrentIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
   }, [totalSlides]);
 
@@ -24,13 +35,13 @@ export function HomeSlider() {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (isPaused || prefersReducedMotion) {
+    if (isPaused || prefersReducedMotion || totalSlides <= 1) {
       return;
     }
 
     const timer = window.setInterval(goToNext, SLIDE_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [goToNext, isPaused]);
+  }, [goToNext, isPaused, totalSlides]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -49,8 +60,8 @@ export function HomeSlider() {
       aria-label="Featured architectural photography"
       className="relative h-full w-full overflow-hidden bg-[#1a1a18] select-none"
     >
-      {HOME_SLIDER_IMAGES.map((slide, index) => {
-        const isActive = index === currentIndex;
+      {activeSlides.map((slide, index) => {
+        const isActive = index === safeIndex;
         const hasError = Boolean(failedSlides[slide.id]);
 
         return (

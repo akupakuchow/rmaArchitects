@@ -1,8 +1,16 @@
-import { useState } from 'react';
-import { PRINCIPALS_PORTRAIT_SRC } from '../data/architectureData';
+import { useEffect, useState } from 'react';
+import { AboutData, DEFAULT_ABOUT_DATA } from '../data/architectureData';
 
-export function AboutPage() {
+interface AboutPageProps {
+  about?: AboutData;
+}
+
+export function AboutPage({ about = DEFAULT_ABOUT_DATA }: AboutPageProps) {
   const [imageError, setImageError] = useState(false);
+
+  useEffect(() => {
+    setImageError(false);
+  }, [about.portraitSrc]);
 
   return (
     <section
@@ -14,8 +22,8 @@ export function AboutPage() {
         <div className="w-full md:w-[40%] md:h-full shrink-0 overflow-hidden bg-[#1a1a1a]">
           {!imageError ? (
             <img
-              src={PRINCIPALS_PORTRAIT_SRC}
-              alt="Rafia Mariam Ahmed, Principal Architect of RMA Architects"
+              src={about.portraitSrc}
+              alt={about.portraitAlt}
               referrerPolicy="no-referrer"
               onError={() => setImageError(true)}
               className="w-full aspect-[3/4] md:aspect-auto md:h-full object-cover object-top grayscale contrast-[1.04]"
@@ -42,35 +50,27 @@ export function AboutPage() {
             />
 
             <h1 className="font-editorial font-normal uppercase text-[#1c1c1c] text-2xl sm:text-[28px] lg:text-[31px] tracking-[0.14em] leading-tight">
-              ABOUT THE FIRM
+              {about.heading}
             </h1>
 
             <div className="mt-6 space-y-6 max-w-[66ch]">
               {/* 1. Principal Architect Section */}
               <div className="space-y-2">
                 <h2 className="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1c1c1c]">
-                  RAFIA MARIAM AHMED
+                  {about.principalHeading}
                 </h2>
-                <p className="text-[13px] sm:text-[13.5px] leading-[1.75] text-[#2b2b2b] font-normal">
-                  Rafia Mariam Ahmed earned her Bachelor of Architecture (B.Arch.) from
-                  BRAC University in 2007 and founded RMA Architects in 2013. Continuing
-                  her architectural scholarship, she completed her Master of Architecture
-                  (M.Arch.) at BUET (Bangladesh University of Engineering &amp;
-                  Technology) in 2019.
+                <p className="text-[13px] sm:text-[13.5px] leading-[1.75] text-[#2b2b2b] font-normal whitespace-pre-line">
+                  {about.principalBio}
                 </p>
               </div>
 
               {/* 2. Practice Ideology Section */}
               <div className="space-y-2">
                 <h2 className="font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1c1c1c]">
-                  PRACTICE IDEOLOGY
+                  {about.ideologyHeading}
                 </h2>
-                <p className="text-[13px] sm:text-[13.5px] leading-[1.75] text-[#2b2b2b] font-normal">
-                  RMA Architects began its journey in 2012, delivering architecture,
-                  interior design, and landscaping projects both locally and
-                  internationally. Our studio is driven by a commitment to creative
-                  spatial solutions that reflect surrounding nature while remaining
-                  deeply rooted in culture, heritage, and site context.
+                <p className="text-[13px] sm:text-[13.5px] leading-[1.75] text-[#2b2b2b] font-normal whitespace-pre-line">
+                  {about.ideologyText}
                 </p>
               </div>
             </div>

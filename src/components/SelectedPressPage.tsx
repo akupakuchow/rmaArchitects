@@ -1,6 +1,12 @@
-import { PRESS_ARTICLES } from '../data/architectureData';
+import { PRESS_ARTICLES, PressArticle } from '../data/architectureData';
 
-export function SelectedPressPage() {
+interface SelectedPressPageProps {
+  articles?: PressArticle[];
+}
+
+export function SelectedPressPage({
+  articles = PRESS_ARTICLES,
+}: SelectedPressPageProps) {
   return (
     <section
       aria-label="Selected Press"
@@ -15,7 +21,7 @@ export function SelectedPressPage() {
 
         {/* Spacious 3-Column Editorial Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 lg:gap-x-16 xl:gap-x-20 gap-y-12 sm:gap-y-14">
-          {PRESS_ARTICLES.map((article) => (
+          {articles.map((article) => (
             <article key={article.id}>
               <a
                 href={article.url}

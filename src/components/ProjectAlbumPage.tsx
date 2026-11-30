@@ -5,29 +5,44 @@ import type { AppRoute } from './EntranceLanding';
 
 interface ProjectAlbumPageProps {
   project: PortfolioProject;
+  projects?: PortfolioProject[];
   onNavigate: (route: AppRoute) => void;
 }
 
-export function ProjectAlbumPage({ project, onNavigate }: ProjectAlbumPageProps) {
+export function ProjectAlbumPage({
+  project,
+  projects = PORTFOLIO_PROJECTS,
+  onNavigate,
+}: ProjectAlbumPageProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const currentProjectIdx = PORTFOLIO_PROJECTS.findIndex(
+  useEffect(() => {
+    setLightboxIndex(null);
+  }, [project.slug]);
+
+  const activeProjects = projects.length > 0 ? projects : PORTFOLIO_PROJECTS;
+  const currentProjectIdx = activeProjects.findIndex(
     (p) => p.slug === project.slug
   );
   const nextProject =
-    PORTFOLIO_PROJECTS[(currentProjectIdx + 1) % PORTFOLIO_PROJECTS.length];
+    activeProjects[
+      ((currentProjectIdx >= 0 ? currentProjectIdx : 0) + 1) %
+        activeProjects.length
+    ];
 
   const totalPhotos = project.album.length;
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
   const showNextPhoto = useCallback(() => {
+    if (totalPhotos === 0) return;
     setLightboxIndex((prev) =>
       prev === null ? null : (prev + 1) % totalPhotos
     );
   }, [totalPhotos]);
 
   const showPrevPhoto = useCallback(() => {
+    if (totalPhotos === 0) return;
     setLightboxIndex((prev) =>
       prev === null ? null : (prev - 1 + totalPhotos) % totalPhotos
     );
@@ -44,16 +59,23 @@ export function ProjectAlbumPage({ project, onNavigate }: ProjectAlbumPageProps)
     return () => window.removeEventListener('keydown', handleKey);
   }, [lightboxIndex, closeLightbox, showNextPhoto, showPrevPhoto]);
 
-  const leftPhoto =
-    lightboxIndex !== null ? project.album[lightboxIndex] : null;
-  const rightPhoto =
-    lightboxIndex !== null
-      ? project.album[(lightboxIndex + 1) % totalPhotos]
+  const safeLightboxIndex =
+    lightboxIndex !== null && totalPhotos > 0
+      ? lightboxIndex % totalPhotos
       : null;
 
-  const thumbWidthPct = 100 / totalPhotos;
+  const leftPhoto =
+    safeLightboxIndex !== null ? project.album[safeLightboxIndex] : null;
+  const rightPhoto =
+    safeLightboxIndex !== null
+      ? project.album[(safeLightboxIndex + 1) % totalPhotos]
+      : null;
+
+  const thumbWidthPct = totalPhotos > 0 ? 100 / totalPhotos : 100;
   const thumbOffsetPct =
-    lightboxIndex !== null ? (lightboxIndex / totalPhotos) * 100 : 0;
+    safeLightboxIndex !== null && totalPhotos > 0
+      ? (safeLightboxIndex / totalPhotos) * 100
+      : 0;
 
   return (
     <section
@@ -170,7 +192,7 @@ export function ProjectAlbumPage({ project, onNavigate }: ProjectAlbumPageProps)
       </div>
 
       {/* Full-Screen Split Photo Lightbox (sits cleanly between fixed white header & footer) */}
-      {leftPhoto && rightPhoto && lightboxIndex !== null && (
+      {leftPhoto && rightPhoto && safeLightboxIndex !== null && (
         <div
           role="dialog"
           aria-modal="true"
@@ -240,7 +262,7 @@ export function ProjectAlbumPage({ project, onNavigate }: ProjectAlbumPageProps)
               aria-label="Project photograph progress"
               aria-valuemin={1}
               aria-valuemax={totalPhotos}
-              aria-valuenow={lightboxIndex + 1}
+              aria-valuenow={safeLightboxIndex + 1}
               onClick={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
                 const ratio = Math.max(

@@ -1,0 +1,1219 @@
+{
+  "entranceSlides": [
+    {
+      "id": "hero-1",
+      "src": "/images/hero-1.jpg",
+      "alt": "RMA Architects featured architectural commission — hero view 1",
+      "title": "The Lotus Jade",
+      "location": "Dhaka, Bangladesh",
+      "year": "2026",
+      "materials": "Architectural Concrete · Warm Timber · Natural Stone",
+      "summary": "Bespoke spatial composition integrating natural daylight, tactile stonework, and serene interior proportions."
+    },
+    {
+      "id": "hero-2",
+      "src": "/images/hero-2.jpg",
+      "alt": "RMA Architects featured architectural commission — hero view 2",
+      "title": "Gazipur Factory",
+      "location": "Gazipur, Bangladesh",
+      "year": "2025",
+      "materials": "Exposed Brick · Structural Steel · Daylight Louvers",
+      "summary": "An industrial campus rooted in passive cooling, landscaped courtyards, and humane spatial clarity."
+    },
+    {
+      "id": "hero-3",
+      "src": "/images/hero-3.jpg",
+      "alt": "RMA Architects featured architectural commission — hero view 3",
+      "title": "Gala Makeover Studio",
+      "location": "Dhaka, Bangladesh",
+      "year": "2026",
+      "materials": "Mineral Plaster · Custom Millwork · Brushed Brass",
+      "summary": "Refined interior architecture choreography pairing curved sculptural volumes with warm diffused lighting."
+    },
+    {
+      "id": "hero-4",
+      "src": "/images/hero-4.jpg",
+      "alt": "RMA Architects featured architectural commission — hero view 4",
+      "title": "Gala Makeover Studio II",
+      "location": "Dhaka, Bangladesh",
+      "year": "2026",
+      "materials": "Honed Travertine · Fluted Oak · Textured Lime Wash",
+      "summary": "A calm experiential studio environment shaped by material honesty and fluid spatial circulation."
+    },
+    {
+      "id": "hero-6",
+      "src": "/images/hero-6.jpg",
+      "alt": "RMA Architects featured architectural commission — hero view 6",
+      "title": "Selected Works",
+      "location": "Dhaka, Bangladesh",
+      "year": "2026",
+      "materials": "Monolithic Stone · Timber · Landscaped Courtyards",
+      "summary": "Architecture, interior design, and landscaping crafted to reflect surrounding nature and cultural context."
+    }
+  ],
+  "homeSlides": [
+    {
+      "id": "hero-1",
+      "src": "/images/hero-1.jpg",
+      "alt": "RMA Architects featured architectural commission — hero view 1",
+      "title": "The Lotus Jade",
+      "location": "Dhaka, Bangladesh",
+      "year": "2026",
+      "materials": "Architectural Concrete · Warm Timber · Natural Stone",
+      "summary": "Bespoke spatial composition integrating natural daylight, tactile stonework, and serene interior proportions."
+    },
+    {
+      "id": "hero-2",
+      "src": "/images/hero-2.jpg",
+      "alt": "RMA Architects featured architectural commission — hero view 2",
+      "title": "Gazipur Factory",
+      "location": "Gazipur, Bangladesh",
+      "year": "2025",
+      "materials": "Exposed Brick · Structural Steel · Daylight Louvers",
+      "summary": "An industrial campus rooted in passive cooling, landscaped courtyards, and humane spatial clarity."
+    },
+    {
+      "id": "hero-3",
+      "src": "/images/hero-3.jpg",
+      "alt": "RMA Architects featured architectural commission — hero view 3",
+      "title": "Gala Makeover Studio",
+      "location": "Dhaka, Bangladesh",
+      "year": "2026",
+      "materials": "Mineral Plaster · Custom Millwork · Brushed Brass",
+      "summary": "Refined interior architecture choreography pairing curved sculptural volumes with warm diffused lighting."
+    },
+    {
+      "id": "hero-4",
+      "src": "/images/hero-4.jpg",
+      "alt": "RMA Architects featured architectural commission — hero view 4",
+      "title": "Gala Makeover Studio II",
+      "location": "Dhaka, Bangladesh",
+      "year": "2026",
+      "materials": "Honed Travertine · Fluted Oak · Textured Lime Wash",
+      "summary": "A calm experiential studio environment shaped by material honesty and fluid spatial circulation."
+    },
+    {
+      "id": "hero-6",
+      "src": "/images/hero-6.jpg",
+      "alt": "RMA Architects featured architectural commission — hero view 6",
+      "title": "Selected Works",
+      "location": "Dhaka, Bangladesh",
+      "year": "2026",
+      "materials": "Monolithic Stone · Timber · Landscaped Courtyards",
+      "summary": "Architecture, interior design, and landscaping crafted to reflect surrounding nature and cultural context."
+    }
+  ],
+  "projects": [
+    {
+      "slug": "the-lotus-jade",
+      "title": "THE LOTUS JADE",
+      "location": "Dhaka, Bangladesh",
+      "year": "2026",
+      "area": "7,800 sq ft",
+      "typology": "Architecture & Interior Design",
+      "materials": "Natural Stone · Warm Timber · Mineral Plaster",
+      "photographer": "RMA Archive",
+      "published": "Architectural Digest",
+      "leadArchitect": "Rafia Mariam Ahmed",
+      "structuralEngineer": "RMA Structural Consultants",
+      "contractor": "Dhaka Craft Guild",
+      "heroSrc": "/images/album1/album1-cover.jpg",
+      "heroAlt": "The Lotus Jade cover architectural photograph",
+      "overview": "Designed as an oasis of spatial calm, The Lotus Jade weaves tactile natural stone, bespoke timber joinery, and soft diffused daylight into an intimate architectural sequence deeply attuned to its tropical surroundings.",
+      "album": [
+        {
+          "id": "album1-1",
+          "src": "/images/album1/album1-1.jpg",
+          "alt": "The Lotus Jade — architectural view 1",
+          "caption": "The Lotus Jade · Plate 01",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-2",
+          "src": "/images/album1/album1-2.jpg",
+          "alt": "The Lotus Jade — architectural view 2",
+          "caption": "The Lotus Jade · Plate 02",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-3",
+          "src": "/images/album1/album1-3.jpg",
+          "alt": "The Lotus Jade — architectural view 3",
+          "caption": "The Lotus Jade · Plate 03",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-4",
+          "src": "/images/album1/album1-4.jpg",
+          "alt": "The Lotus Jade — architectural view 4",
+          "caption": "The Lotus Jade · Plate 04",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album1-5",
+          "src": "/images/album1/album1-5.jpg",
+          "alt": "The Lotus Jade — architectural view 5",
+          "caption": "The Lotus Jade · Plate 05",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album1-6",
+          "src": "/images/album1/album1-6.jpg",
+          "alt": "The Lotus Jade — architectural view 6",
+          "caption": "The Lotus Jade · Plate 06",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album1-7",
+          "src": "/images/album1/album1-7.jpg",
+          "alt": "The Lotus Jade — architectural view 7",
+          "caption": "The Lotus Jade · Plate 07",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-8",
+          "src": "/images/album1/album1-8.jpg",
+          "alt": "The Lotus Jade — architectural view 8",
+          "caption": "The Lotus Jade · Plate 08",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-9",
+          "src": "/images/album1/album1-9.jpg",
+          "alt": "The Lotus Jade — architectural view 9",
+          "caption": "The Lotus Jade · Plate 09",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-10",
+          "src": "/images/album1/album1-10.jpg",
+          "alt": "The Lotus Jade — architectural view 10",
+          "caption": "The Lotus Jade · Plate 10",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album1-11",
+          "src": "/images/album1/album1-11.jpg",
+          "alt": "The Lotus Jade — architectural view 11",
+          "caption": "The Lotus Jade · Plate 11",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album1-12",
+          "src": "/images/album1/album1-12.jpg",
+          "alt": "The Lotus Jade — architectural view 12",
+          "caption": "The Lotus Jade · Plate 12",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album1-13",
+          "src": "/images/album1/album1-13.jpg",
+          "alt": "The Lotus Jade — architectural view 13",
+          "caption": "The Lotus Jade · Plate 13",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-15",
+          "src": "/images/album1/album1-15.jpg",
+          "alt": "The Lotus Jade — architectural view 15",
+          "caption": "The Lotus Jade · Plate 14",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-16",
+          "src": "/images/album1/album1-16.jpg",
+          "alt": "The Lotus Jade — architectural view 16",
+          "caption": "The Lotus Jade · Plate 15",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-17",
+          "src": "/images/album1/album1-17.jpg",
+          "alt": "The Lotus Jade — architectural view 17",
+          "caption": "The Lotus Jade · Plate 16",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album1-18",
+          "src": "/images/album1/album1-18.jpg",
+          "alt": "The Lotus Jade — architectural view 18",
+          "caption": "The Lotus Jade · Plate 17",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album1-19",
+          "src": "/images/album1/album1-19.jpg",
+          "alt": "The Lotus Jade — architectural view 19",
+          "caption": "The Lotus Jade · Plate 18",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album1-20",
+          "src": "/images/album1/album1-20.jpg",
+          "alt": "The Lotus Jade — architectural view 20",
+          "caption": "The Lotus Jade · Plate 19",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-21",
+          "src": "/images/album1/album1-21.jpg",
+          "alt": "The Lotus Jade — architectural view 21",
+          "caption": "The Lotus Jade · Plate 20",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-22",
+          "src": "/images/album1/album1-22.jpg",
+          "alt": "The Lotus Jade — architectural view 22",
+          "caption": "The Lotus Jade · Plate 21",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-23",
+          "src": "/images/album1/album1-23.jpg",
+          "alt": "The Lotus Jade — architectural view 23",
+          "caption": "The Lotus Jade · Plate 22",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album1-24",
+          "src": "/images/album1/album1-24.jpg",
+          "alt": "The Lotus Jade — architectural view 24",
+          "caption": "The Lotus Jade · Plate 23",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album1-25",
+          "src": "/images/album1/album1-25.jpg",
+          "alt": "The Lotus Jade — architectural view 25",
+          "caption": "The Lotus Jade · Plate 24",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album1-26",
+          "src": "/images/album1/album1-26.jpg",
+          "alt": "The Lotus Jade — architectural view 26",
+          "caption": "The Lotus Jade · Plate 25",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-27",
+          "src": "/images/album1/album1-27.jpg",
+          "alt": "The Lotus Jade — architectural view 27",
+          "caption": "The Lotus Jade · Plate 26",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-28",
+          "src": "/images/album1/album1-28.jpg",
+          "alt": "The Lotus Jade — architectural view 28",
+          "caption": "The Lotus Jade · Plate 27",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-29",
+          "src": "/images/album1/album1-29.jpg",
+          "alt": "The Lotus Jade — architectural view 29",
+          "caption": "The Lotus Jade · Plate 28",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album1-30",
+          "src": "/images/album1/album1-30.jpg",
+          "alt": "The Lotus Jade — architectural view 30",
+          "caption": "The Lotus Jade · Plate 29",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album1-31",
+          "src": "/images/album1/album1-31.jpg",
+          "alt": "The Lotus Jade — architectural view 31",
+          "caption": "The Lotus Jade · Plate 30",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album1-32",
+          "src": "/images/album1/album1-32.jpg",
+          "alt": "The Lotus Jade — architectural view 32",
+          "caption": "The Lotus Jade · Plate 31",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album1-33",
+          "src": "/images/album1/album1-33.jpg",
+          "alt": "The Lotus Jade — architectural view 33",
+          "caption": "The Lotus Jade · Plate 32",
+          "rowAspect": "landscape"
+        }
+      ]
+    },
+    {
+      "slug": "gazipur-factory",
+      "title": "GAZIPUR FACTORY",
+      "location": "Gazipur, Bangladesh",
+      "year": "2025",
+      "area": "64,000 sq ft",
+      "typology": "Industrial & Landscape Architecture",
+      "materials": "Exposed Brick · Structural Steel · Landscaped Courts",
+      "photographer": "RMA Archive",
+      "published": "Dezeen",
+      "leadArchitect": "Rafia Mariam Ahmed",
+      "structuralEngineer": "Bengal Structural Associates",
+      "contractor": "Apex Industrial Builders",
+      "heroSrc": "/images/album2/album2-cover.jpg",
+      "heroAlt": "Gazipur Factory cover architectural photograph",
+      "overview": "Reimagining industrial architecture in Gazipur, this facility integrates climate-responsive brick screens, shaded verdant courtyards, and generous natural ventilation to elevate everyday working spaces.",
+      "album": [
+        {
+          "id": "album2-1",
+          "src": "/images/album2/album2-1.jpg",
+          "alt": "Gazipur Factory — architectural view 1",
+          "caption": "Gazipur Factory · Plate 01",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album2-2",
+          "src": "/images/album2/album2-2.jpg",
+          "alt": "Gazipur Factory — architectural view 2",
+          "caption": "Gazipur Factory · Plate 02",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album2-3",
+          "src": "/images/album2/album2-3.jpg",
+          "alt": "Gazipur Factory — architectural view 3",
+          "caption": "Gazipur Factory · Plate 03",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album2-4",
+          "src": "/images/album2/album2-4.jpg",
+          "alt": "Gazipur Factory — architectural view 4",
+          "caption": "Gazipur Factory · Plate 04",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album2-5",
+          "src": "/images/album2/album2-5.jpg",
+          "alt": "Gazipur Factory — architectural view 5",
+          "caption": "Gazipur Factory · Plate 05",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album2-6",
+          "src": "/images/album2/album2-6.jpg",
+          "alt": "Gazipur Factory — architectural view 6",
+          "caption": "Gazipur Factory · Plate 06",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album2-7",
+          "src": "/images/album2/album2-7.jpg",
+          "alt": "Gazipur Factory — architectural view 7",
+          "caption": "Gazipur Factory · Plate 07",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album2-8",
+          "src": "/images/album2/album2-8.jpg",
+          "alt": "Gazipur Factory — architectural view 8",
+          "caption": "Gazipur Factory · Plate 08",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album2-9",
+          "src": "/images/album2/album2-9.jpg",
+          "alt": "Gazipur Factory — architectural view 9",
+          "caption": "Gazipur Factory · Plate 09",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album2-10",
+          "src": "/images/album2/album2-10.jpg",
+          "alt": "Gazipur Factory — architectural view 10",
+          "caption": "Gazipur Factory · Plate 10",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album2-11",
+          "src": "/images/album2/album2-11.jpg",
+          "alt": "Gazipur Factory — architectural view 11",
+          "caption": "Gazipur Factory · Plate 11",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album2-12",
+          "src": "/images/album2/album2-12.jpg",
+          "alt": "Gazipur Factory — architectural view 12",
+          "caption": "Gazipur Factory · Plate 12",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album2-13",
+          "src": "/images/album2/album2-13.jpg",
+          "alt": "Gazipur Factory — architectural view 13",
+          "caption": "Gazipur Factory · Plate 13",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album2-14",
+          "src": "/images/album2/album2-14.jpg",
+          "alt": "Gazipur Factory — architectural view 14",
+          "caption": "Gazipur Factory · Plate 14",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album2-15",
+          "src": "/images/album2/album2-15.jpg",
+          "alt": "Gazipur Factory — architectural view 15",
+          "caption": "Gazipur Factory · Plate 15",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album2-16",
+          "src": "/images/album2/album2-16.jpg",
+          "alt": "Gazipur Factory — architectural view 16",
+          "caption": "Gazipur Factory · Plate 16",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album2-17",
+          "src": "/images/album2/album2-17.jpg",
+          "alt": "Gazipur Factory — architectural view 17",
+          "caption": "Gazipur Factory · Plate 17",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album2-18",
+          "src": "/images/album2/album2-18.jpg",
+          "alt": "Gazipur Factory — architectural view 18",
+          "caption": "Gazipur Factory · Plate 18",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album2-19",
+          "src": "/images/album2/album2-19.jpg",
+          "alt": "Gazipur Factory — architectural view 19",
+          "caption": "Gazipur Factory · Plate 19",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album2-20",
+          "src": "/images/album2/album2-20.jpg",
+          "alt": "Gazipur Factory — architectural view 20",
+          "caption": "Gazipur Factory · Plate 20",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album2-21",
+          "src": "/images/album2/album2-21.jpg",
+          "alt": "Gazipur Factory — architectural view 21",
+          "caption": "Gazipur Factory · Plate 21",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album2-22",
+          "src": "/images/album2/album2-22.jpg",
+          "alt": "Gazipur Factory — architectural view 22",
+          "caption": "Gazipur Factory · Plate 22",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album2-23",
+          "src": "/images/album2/album2-23.jpg",
+          "alt": "Gazipur Factory — architectural view 23",
+          "caption": "Gazipur Factory · Plate 23",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album2-24",
+          "src": "/images/album2/album2-24.jpg",
+          "alt": "Gazipur Factory — architectural view 24",
+          "caption": "Gazipur Factory · Plate 24",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album2-25",
+          "src": "/images/album2/album2-25.jpg",
+          "alt": "Gazipur Factory — architectural view 25",
+          "caption": "Gazipur Factory · Plate 25",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album2-26",
+          "src": "/images/album2/album2-26.jpg",
+          "alt": "Gazipur Factory — architectural view 26",
+          "caption": "Gazipur Factory · Plate 26",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album2-27",
+          "src": "/images/album2/album2-27.jpg",
+          "alt": "Gazipur Factory — architectural view 27",
+          "caption": "Gazipur Factory · Plate 27",
+          "rowAspect": "landscape"
+        }
+      ]
+    },
+    {
+      "slug": "gala-makeover-studio",
+      "title": "GALA MAKEOVER STUDIO",
+      "location": "Dhaka, Bangladesh",
+      "year": "2026",
+      "area": "4,200 sq ft",
+      "typology": "Commercial Interior Architecture",
+      "materials": "Lime Plaster · Fluted Wood · Honed Stone · Brass",
+      "photographer": "RMA Archive",
+      "published": "ArchDaily",
+      "leadArchitect": "Rafia Mariam Ahmed",
+      "structuralEngineer": "RMA Studio Team",
+      "contractor": "Dhaka Craft Guild",
+      "heroSrc": "/images/album3/album3-cover.jpg",
+      "heroAlt": "Gala Makeover Studio cover architectural photograph",
+      "overview": "Sculptural arched thresholds, custom warm-toned millwork, and calibrated architectural lighting shape Gala Makeover Studio into an immersive, serene hospitality and beauty sanctuary.",
+      "album": [
+        {
+          "id": "album3-1",
+          "src": "/images/album3/album3-1.jpg",
+          "alt": "Gala Makeover Studio — architectural view 1",
+          "caption": "Gala Makeover Studio · Plate 01",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-2",
+          "src": "/images/album3/album3-2.jpg",
+          "alt": "Gala Makeover Studio — architectural view 2",
+          "caption": "Gala Makeover Studio · Plate 02",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-3",
+          "src": "/images/album3/album3-3.jpg",
+          "alt": "Gala Makeover Studio — architectural view 3",
+          "caption": "Gala Makeover Studio · Plate 03",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-4",
+          "src": "/images/album3/album3-4.jpg",
+          "alt": "Gala Makeover Studio — architectural view 4",
+          "caption": "Gala Makeover Studio · Plate 04",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-5",
+          "src": "/images/album3/album3-5.jpg",
+          "alt": "Gala Makeover Studio — architectural view 5",
+          "caption": "Gala Makeover Studio · Plate 05",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-6",
+          "src": "/images/album3/album3-6.jpg",
+          "alt": "Gala Makeover Studio — architectural view 6",
+          "caption": "Gala Makeover Studio · Plate 06",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-7",
+          "src": "/images/album3/album3-7.jpg",
+          "alt": "Gala Makeover Studio — architectural view 7",
+          "caption": "Gala Makeover Studio · Plate 07",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-8",
+          "src": "/images/album3/album3-8.jpg",
+          "alt": "Gala Makeover Studio — architectural view 8",
+          "caption": "Gala Makeover Studio · Plate 08",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-9",
+          "src": "/images/album3/album3-9.jpg",
+          "alt": "Gala Makeover Studio — architectural view 9",
+          "caption": "Gala Makeover Studio · Plate 09",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-10",
+          "src": "/images/album3/album3-10.jpg",
+          "alt": "Gala Makeover Studio — architectural view 10",
+          "caption": "Gala Makeover Studio · Plate 10",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-11",
+          "src": "/images/album3/album3-11.jpg",
+          "alt": "Gala Makeover Studio — architectural view 11",
+          "caption": "Gala Makeover Studio · Plate 11",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-12",
+          "src": "/images/album3/album3-12.jpg",
+          "alt": "Gala Makeover Studio — architectural view 12",
+          "caption": "Gala Makeover Studio · Plate 12",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-13",
+          "src": "/images/album3/album3-13.jpg",
+          "alt": "Gala Makeover Studio — architectural view 13",
+          "caption": "Gala Makeover Studio · Plate 13",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-14",
+          "src": "/images/album3/album3-14.jpg",
+          "alt": "Gala Makeover Studio — architectural view 14",
+          "caption": "Gala Makeover Studio · Plate 14",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-15",
+          "src": "/images/album3/album3-15.jpg",
+          "alt": "Gala Makeover Studio — architectural view 15",
+          "caption": "Gala Makeover Studio · Plate 15",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-16",
+          "src": "/images/album3/album3-16.jpg",
+          "alt": "Gala Makeover Studio — architectural view 16",
+          "caption": "Gala Makeover Studio · Plate 16",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-18",
+          "src": "/images/album3/album3-18.jpg",
+          "alt": "Gala Makeover Studio — architectural view 18",
+          "caption": "Gala Makeover Studio · Plate 17",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-19",
+          "src": "/images/album3/album3-19.jpg",
+          "alt": "Gala Makeover Studio — architectural view 19",
+          "caption": "Gala Makeover Studio · Plate 18",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-20",
+          "src": "/images/album3/album3-20.jpg",
+          "alt": "Gala Makeover Studio — architectural view 20",
+          "caption": "Gala Makeover Studio · Plate 19",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-21",
+          "src": "/images/album3/album3-21.jpg",
+          "alt": "Gala Makeover Studio — architectural view 21",
+          "caption": "Gala Makeover Studio · Plate 20",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-22",
+          "src": "/images/album3/album3-22.jpg",
+          "alt": "Gala Makeover Studio — architectural view 22",
+          "caption": "Gala Makeover Studio · Plate 21",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-23",
+          "src": "/images/album3/album3-23.jpg",
+          "alt": "Gala Makeover Studio — architectural view 23",
+          "caption": "Gala Makeover Studio · Plate 22",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-24",
+          "src": "/images/album3/album3-24.jpg",
+          "alt": "Gala Makeover Studio — architectural view 24",
+          "caption": "Gala Makeover Studio · Plate 23",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-25",
+          "src": "/images/album3/album3-25.jpg",
+          "alt": "Gala Makeover Studio — architectural view 25",
+          "caption": "Gala Makeover Studio · Plate 24",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-26",
+          "src": "/images/album3/album3-26.jpg",
+          "alt": "Gala Makeover Studio — architectural view 26",
+          "caption": "Gala Makeover Studio · Plate 25",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-27",
+          "src": "/images/album3/album3-27.jpg",
+          "alt": "Gala Makeover Studio — architectural view 27",
+          "caption": "Gala Makeover Studio · Plate 26",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-28",
+          "src": "/images/album3/album3-28.jpg",
+          "alt": "Gala Makeover Studio — architectural view 28",
+          "caption": "Gala Makeover Studio · Plate 27",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-29",
+          "src": "/images/album3/album3-29.jpg",
+          "alt": "Gala Makeover Studio — architectural view 29",
+          "caption": "Gala Makeover Studio · Plate 28",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-30",
+          "src": "/images/album3/album3-30.jpg",
+          "alt": "Gala Makeover Studio — architectural view 30",
+          "caption": "Gala Makeover Studio · Plate 29",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-31",
+          "src": "/images/album3/album3-31.jpg",
+          "alt": "Gala Makeover Studio — architectural view 31",
+          "caption": "Gala Makeover Studio · Plate 30",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-32",
+          "src": "/images/album3/album3-32.jpg",
+          "alt": "Gala Makeover Studio — architectural view 32",
+          "caption": "Gala Makeover Studio · Plate 31",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-33",
+          "src": "/images/album3/album3-33.jpg",
+          "alt": "Gala Makeover Studio — architectural view 33",
+          "caption": "Gala Makeover Studio · Plate 32",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-34",
+          "src": "/images/album3/album3-34.jpg",
+          "alt": "Gala Makeover Studio — architectural view 34",
+          "caption": "Gala Makeover Studio · Plate 33",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-35",
+          "src": "/images/album3/album3-35.jpg",
+          "alt": "Gala Makeover Studio — architectural view 35",
+          "caption": "Gala Makeover Studio · Plate 34",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-36",
+          "src": "/images/album3/album3-36.jpg",
+          "alt": "Gala Makeover Studio — architectural view 36",
+          "caption": "Gala Makeover Studio · Plate 35",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-37",
+          "src": "/images/album3/album3-37.jpg",
+          "alt": "Gala Makeover Studio — architectural view 37",
+          "caption": "Gala Makeover Studio · Plate 36",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album3-38",
+          "src": "/images/album3/album3-38.jpg",
+          "alt": "Gala Makeover Studio — architectural view 38",
+          "caption": "Gala Makeover Studio · Plate 37",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-39",
+          "src": "/images/album3/album3-39.jpg",
+          "alt": "Gala Makeover Studio — architectural view 39",
+          "caption": "Gala Makeover Studio · Plate 38",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-40",
+          "src": "/images/album3/album3-40.jpg",
+          "alt": "Gala Makeover Studio — architectural view 40",
+          "caption": "Gala Makeover Studio · Plate 39",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album3-41",
+          "src": "/images/album3/album3-41.jpg",
+          "alt": "Gala Makeover Studio — architectural view 41",
+          "caption": "Gala Makeover Studio · Plate 40",
+          "rowAspect": "portrait"
+        }
+      ]
+    },
+    {
+      "slug": "gala-makeover-studio-2",
+      "title": "GALA MAKEOVER STUDIO",
+      "location": "Dhaka, Bangladesh",
+      "year": "2026",
+      "area": "5,100 sq ft",
+      "typology": "Commercial Interior Architecture",
+      "materials": "Travertine · Textured Plaster · Custom Joinery",
+      "photographer": "RMA Archive",
+      "published": "Elle Decor",
+      "leadArchitect": "Rafia Mariam Ahmed",
+      "structuralEngineer": "RMA Studio Team",
+      "contractor": "Apex Artisans Ltd.",
+      "heroSrc": "/images/album4/album4-cover.jpg",
+      "heroAlt": "Gala Makeover Studio flagship cover architectural photograph",
+      "overview": "Expanding the Gala spatial language across private suites and luminous reception galleries, this flagship edition balances tactile mineral finishes with quiet geometric restraint.",
+      "album": [
+        {
+          "id": "album4-1",
+          "src": "/images/album4/album4-1.jpg",
+          "alt": "Gala Makeover Studio — architectural view 1",
+          "caption": "Gala Makeover Studio · Plate 01",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-2",
+          "src": "/images/album4/album4-2.jpg",
+          "alt": "Gala Makeover Studio — architectural view 2",
+          "caption": "Gala Makeover Studio · Plate 02",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-3",
+          "src": "/images/album4/album4-3.jpg",
+          "alt": "Gala Makeover Studio — architectural view 3",
+          "caption": "Gala Makeover Studio · Plate 03",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-4",
+          "src": "/images/album4/album4-4.jpg",
+          "alt": "Gala Makeover Studio — architectural view 4",
+          "caption": "Gala Makeover Studio · Plate 04",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-5",
+          "src": "/images/album4/album4-5.jpg",
+          "alt": "Gala Makeover Studio — architectural view 5",
+          "caption": "Gala Makeover Studio · Plate 05",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-6",
+          "src": "/images/album4/album4-6.jpg",
+          "alt": "Gala Makeover Studio — architectural view 6",
+          "caption": "Gala Makeover Studio · Plate 06",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-7",
+          "src": "/images/album4/album4-7.jpg",
+          "alt": "Gala Makeover Studio — architectural view 7",
+          "caption": "Gala Makeover Studio · Plate 07",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-8",
+          "src": "/images/album4/album4-8.jpg",
+          "alt": "Gala Makeover Studio — architectural view 8",
+          "caption": "Gala Makeover Studio · Plate 08",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-9",
+          "src": "/images/album4/album4-9.jpg",
+          "alt": "Gala Makeover Studio — architectural view 9",
+          "caption": "Gala Makeover Studio · Plate 09",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-10",
+          "src": "/images/album4/album4-10.jpg",
+          "alt": "Gala Makeover Studio — architectural view 10",
+          "caption": "Gala Makeover Studio · Plate 10",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-11",
+          "src": "/images/album4/album4-11.jpg",
+          "alt": "Gala Makeover Studio — architectural view 11",
+          "caption": "Gala Makeover Studio · Plate 11",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-12",
+          "src": "/images/album4/album4-12.jpg",
+          "alt": "Gala Makeover Studio — architectural view 12",
+          "caption": "Gala Makeover Studio · Plate 12",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-13",
+          "src": "/images/album4/album4-13.jpg",
+          "alt": "Gala Makeover Studio — architectural view 13",
+          "caption": "Gala Makeover Studio · Plate 13",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-14",
+          "src": "/images/album4/album4-14.jpg",
+          "alt": "Gala Makeover Studio — architectural view 14",
+          "caption": "Gala Makeover Studio · Plate 14",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-15",
+          "src": "/images/album4/album4-15.jpg",
+          "alt": "Gala Makeover Studio — architectural view 15",
+          "caption": "Gala Makeover Studio · Plate 15",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-16",
+          "src": "/images/album4/album4-16.jpg",
+          "alt": "Gala Makeover Studio — architectural view 16",
+          "caption": "Gala Makeover Studio · Plate 16",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-17",
+          "src": "/images/album4/album4-17.jpg",
+          "alt": "Gala Makeover Studio — architectural view 17",
+          "caption": "Gala Makeover Studio · Plate 17",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-18",
+          "src": "/images/album4/album4-18.jpg",
+          "alt": "Gala Makeover Studio — architectural view 18",
+          "caption": "Gala Makeover Studio · Plate 18",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-19",
+          "src": "/images/album4/album4-19.jpg",
+          "alt": "Gala Makeover Studio — architectural view 19",
+          "caption": "Gala Makeover Studio · Plate 19",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-20",
+          "src": "/images/album4/album4-20.jpg",
+          "alt": "Gala Makeover Studio — architectural view 20",
+          "caption": "Gala Makeover Studio · Plate 20",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-21",
+          "src": "/images/album4/album4-21.jpg",
+          "alt": "Gala Makeover Studio — architectural view 21",
+          "caption": "Gala Makeover Studio · Plate 21",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-22",
+          "src": "/images/album4/album4-22.jpg",
+          "alt": "Gala Makeover Studio — architectural view 22",
+          "caption": "Gala Makeover Studio · Plate 22",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-23",
+          "src": "/images/album4/album4-23.jpg",
+          "alt": "Gala Makeover Studio — architectural view 23",
+          "caption": "Gala Makeover Studio · Plate 23",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-24",
+          "src": "/images/album4/album4-24.jpg",
+          "alt": "Gala Makeover Studio — architectural view 24",
+          "caption": "Gala Makeover Studio · Plate 24",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-25",
+          "src": "/images/album4/album4-25.jpg",
+          "alt": "Gala Makeover Studio — architectural view 25",
+          "caption": "Gala Makeover Studio · Plate 25",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-26",
+          "src": "/images/album4/album4-26.jpg",
+          "alt": "Gala Makeover Studio — architectural view 26",
+          "caption": "Gala Makeover Studio · Plate 26",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-27",
+          "src": "/images/album4/album4-27.jpg",
+          "alt": "Gala Makeover Studio — architectural view 27",
+          "caption": "Gala Makeover Studio · Plate 27",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-28",
+          "src": "/images/album4/album4-28.jpg",
+          "alt": "Gala Makeover Studio — architectural view 28",
+          "caption": "Gala Makeover Studio · Plate 28",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-29",
+          "src": "/images/album4/album4-29.jpg",
+          "alt": "Gala Makeover Studio — architectural view 29",
+          "caption": "Gala Makeover Studio · Plate 29",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-30",
+          "src": "/images/album4/album4-30.jpg",
+          "alt": "Gala Makeover Studio — architectural view 30",
+          "caption": "Gala Makeover Studio · Plate 30",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-31",
+          "src": "/images/album4/album4-31.jpg",
+          "alt": "Gala Makeover Studio — architectural view 31",
+          "caption": "Gala Makeover Studio · Plate 31",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-32",
+          "src": "/images/album4/album4-32.jpg",
+          "alt": "Gala Makeover Studio — architectural view 32",
+          "caption": "Gala Makeover Studio · Plate 32",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-33",
+          "src": "/images/album4/album4-33.jpg",
+          "alt": "Gala Makeover Studio — architectural view 33",
+          "caption": "Gala Makeover Studio · Plate 33",
+          "rowAspect": "landscape"
+        },
+        {
+          "id": "album4-34",
+          "src": "/images/album4/album4-34.jpg",
+          "alt": "Gala Makeover Studio — architectural view 34",
+          "caption": "Gala Makeover Studio · Plate 34",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-35",
+          "src": "/images/album4/album4-35.jpg",
+          "alt": "Gala Makeover Studio — architectural view 35",
+          "caption": "Gala Makeover Studio · Plate 35",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-36",
+          "src": "/images/album4/album4-36.jpg",
+          "alt": "Gala Makeover Studio — architectural view 36",
+          "caption": "Gala Makeover Studio · Plate 36",
+          "rowAspect": "portrait"
+        },
+        {
+          "id": "album4-37",
+          "src": "/images/album4/album4-37.jpg",
+          "alt": "Gala Makeover Studio — architectural view 37",
+          "caption": "Gala Makeover Studio · Plate 37",
+          "rowAspect": "landscape"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "portraitSrc": "/images/rafia-portrait.jpg",
+    "portraitAlt": "Rafia Mariam Ahmed, Principal Architect of RMA Architects",
+    "heading": "ABOUT THE FIRM",
+    "principalHeading": "RAFIA MARIAM AHMED",
+    "principalBio": "Rafia Mariam Ahmed earned her Bachelor of Architecture (B.Arch.) from BRAC University in 2007 and founded RMA Architects in 2013. Continuing her architectural scholarship, she completed her Master of Architecture (M.Arch.) at BUET (Bangladesh University of Engineering & Technology) in 2019.",
+    "ideologyHeading": "PRACTICE IDEOLOGY",
+    "ideologyText": "RMA Architects began its journey in 2012, delivering architecture, interior design, and landscaping projects both locally and internationally. Our studio is driven by a commitment to creative spatial solutions that reflect surrounding nature while remaining deeply rooted in culture, heritage, and site context."
+  },
+  "press": [
+    {
+      "id": "archidiaries-terracotta-tales",
+      "publication": "ARCHIDIARIES",
+      "title": "Terracotta Tales – RMA Architects",
+      "url": "https://archidiaries.com/projects/terracotta-tales-rma-architects/"
+    },
+    {
+      "id": "archidiaries-practice-profile",
+      "publication": "ARCHIDIARIES",
+      "title": "Practice Profile: RMA Architects",
+      "url": "https://archidiaries.com/practices/rma-architects/"
+    },
+    {
+      "id": "tbs-gala-wellness",
+      "publication": "THE BUSINESS STANDARD",
+      "title": "Gala Wellness Centre and Spa: Rustic, Minimalistic and Contemporary",
+      "url": "https://www.tbsnews.net/features/habitat/gala-wellness-centre-and-spa-rustic-minimalistic-and-contemporary"
+    },
+    {
+      "id": "showcase-soothing-serenity",
+      "publication": "SHOWCASE MAGAZINE",
+      "title": "Soothing Serenity",
+      "url": "https://www.showcase.com.bd/soothing-serenity/"
+    },
+    {
+      "id": "showcase-8th-inspiring",
+      "publication": "SHOWCASE MAGAZINE",
+      "title": "8th Inspiring Architecture Practice",
+      "url": "https://www.showcase.com.bd/8th-inspiring-architecture-practice/"
+    },
+    {
+      "id": "ceramic-bd-4th-issue",
+      "publication": "CERAMIC BANGLADESH",
+      "title": "4th Issue Feature: RMA Architects",
+      "url": "https://ceramicbangladesh.com/category/4th-issue/"
+    },
+    {
+      "id": "daily-star-emerald",
+      "publication": "THE DAILY STAR",
+      "title": "Inside Look: Emerald Restaurants",
+      "url": "https://www.thedailystar.net/business/news/inside-look-emerald-restaurants-1872760"
+    },
+    {
+      "id": "tbs-furniture-evolution",
+      "publication": "THE BUSINESS STANDARD",
+      "title": "Embracing the Modern Evolution of Furniture Design in Bangladesh",
+      "url": "https://www.tbsnews.net/features/habitat/embracing-modern-evolution-furniture-design-bangladesh-595782"
+    },
+    {
+      "id": "tbs-boutique-online",
+      "publication": "THE BUSINESS STANDARD",
+      "title": "How Boutique Online Stores Are Redefining the Furniture Industry",
+      "url": "https://www.tbsnews.net/features/habitat/how-boutique-online-stores-are-redefining-furniture-industry-1048241"
+    },
+    {
+      "id": "prantography-thai-emerald",
+      "publication": "PRANTOGRAPHY",
+      "title": "Architecture & Interior: Thai Emerald",
+      "url": "https://prantography.com/architecture-interior/thai-emerald/"
+    }
+  ],
+  "contact": {
+    "backgroundSrc": "/images/hero-4.jpg",
+    "backgroundAlt": "Sunlit architectural space designed by RMA Architects opening onto lush greenery",
+    "heading": "WORK WITH US",
+    "email": "rmaarchitects.bd@gmail.com",
+    "address": "2 DIT Avenue, Motijheel (C/A), Dhaka, Bangladesh",
+    "instagramUrl": "https://www.instagram.com",
+    "facebookUrl": "https://www.facebook.com/rma.architects.bd",
+    "newsletterHeading": "SUBSCRIBE TO OUR NEWSLETTER"
+  },
+  "inquiries": [],
+  "newsletterSubscribers": []
+}

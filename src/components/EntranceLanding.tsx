@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { ARCHITECTURAL_SLIDES } from '../data/architectureData';
+import {
+  ARCHITECTURAL_SLIDES,
+  ArchitecturalSlide,
+} from '../data/architectureData';
 
 export type AppRoute =
   | '/'
@@ -12,26 +15,35 @@ export type AppRoute =
   | '/contact'
   | '/work-with-us'
   | '/careers'
-  | '/terms';
+  | '/terms'
+  | '/admin';
 
 interface EntranceLandingProps {
   onNavigate: (route: AppRoute) => void;
+  slides?: ArchitecturalSlide[];
 }
 
 const SLIDE_INTERVAL_MS = 6500;
 
-export function EntranceLanding({ onNavigate }: EntranceLandingProps) {
+export function EntranceLanding({
+  onNavigate,
+  slides = ARCHITECTURAL_SLIDES,
+}: EntranceLandingProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [failedSlides, setFailedSlides] = useState<Record<string, boolean>>({});
 
-  const totalSlides = ARCHITECTURAL_SLIDES.length;
+  const activeSlides = slides.length > 0 ? slides : ARCHITECTURAL_SLIDES;
+  const totalSlides = activeSlides.length;
+  const safeIndex = totalSlides > 0 ? currentIndex % totalSlides : 0;
 
   const goToNext = useCallback(() => {
+    if (totalSlides === 0) return;
     setCurrentIndex((prev) => (prev + 1) % totalSlides);
   }, [totalSlides]);
 
   const goToPrev = useCallback(() => {
+    if (totalSlides === 0) return;
     setCurrentIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
   }, [totalSlides]);
 
@@ -40,13 +52,13 @@ export function EntranceLanding({ onNavigate }: EntranceLandingProps) {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (isPaused || prefersReducedMotion) {
+    if (isPaused || prefersReducedMotion || totalSlides <= 1) {
       return;
     }
 
     const timer = window.setInterval(goToNext, SLIDE_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [goToNext, isPaused]);
+  }, [goToNext, isPaused, totalSlides]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -67,8 +79,8 @@ export function EntranceLanding({ onNavigate }: EntranceLandingProps) {
     >
       {/* Full-screen dark moody architectural background slider */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#16171a] via-[#1c1917] to-[#080809]">
-        {ARCHITECTURAL_SLIDES.map((slide, index) => {
-          const isActive = index === currentIndex;
+        {activeSlides.map((slide, index) => {
+          const isActive = index === safeIndex;
           const hasError = Boolean(failedSlides[slide.id]);
 
           return (

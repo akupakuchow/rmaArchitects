@@ -52,6 +52,59 @@ export interface PortfolioProject {
   album: PortfolioAlbumPhoto[];
 }
 
+export interface AboutData {
+  portraitSrc: string;
+  portraitAlt: string;
+  heading: string;
+  principalHeading: string;
+  principalBio: string;
+  ideologyHeading: string;
+  ideologyText: string;
+}
+
+export interface ContactData {
+  backgroundSrc: string;
+  backgroundAlt: string;
+  heading: string;
+  email: string;
+  address: string;
+  instagramUrl: string;
+  facebookUrl: string;
+  newsletterHeading: string;
+}
+
+export interface InquiryItem {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  projectType: string;
+  location: string;
+  budget: string;
+  message: string;
+  createdAt: string;
+}
+
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  subscribedAt: string;
+}
+
+export interface PublicSiteData {
+  entranceSlides: ArchitecturalSlide[];
+  homeSlides: ArchitecturalSlide[];
+  projects: PortfolioProject[];
+  about: AboutData;
+  press: PressArticle[];
+  contact: ContactData;
+}
+
+export interface FullSiteData extends PublicSiteData {
+  inquiries: InquiryItem[];
+  newsletterSubscribers: NewsletterSubscriber[];
+}
+
 export const PRINCIPALS_PORTRAIT_SRC = '/images/rafia-portrait.jpg';
 
 export const CONTACT_SALON_SRC = '/images/hero-4.jpg';
@@ -297,6 +350,39 @@ export const PRESS_ARTICLES: PressArticle[] = [
     url: 'https://prantography.com/architecture-interior/thai-emerald/',
   },
 ];
+
+export const DEFAULT_ABOUT_DATA: AboutData = {
+  portraitSrc: PRINCIPALS_PORTRAIT_SRC,
+  portraitAlt: 'Rafia Mariam Ahmed, Principal Architect of RMA Architects',
+  heading: 'ABOUT THE FIRM',
+  principalHeading: 'RAFIA MARIAM AHMED',
+  principalBio:
+    'Rafia Mariam Ahmed earned her Bachelor of Architecture (B.Arch.) from BRAC University in 2007 and founded RMA Architects in 2013. Continuing her architectural scholarship, she completed her Master of Architecture (M.Arch.) at BUET (Bangladesh University of Engineering & Technology) in 2019.',
+  ideologyHeading: 'PRACTICE IDEOLOGY',
+  ideologyText:
+    'RMA Architects began its journey in 2012, delivering architecture, interior design, and landscaping projects both locally and internationally. Our studio is driven by a commitment to creative spatial solutions that reflect surrounding nature while remaining deeply rooted in culture, heritage, and site context.',
+};
+
+export const DEFAULT_CONTACT_DATA: ContactData = {
+  backgroundSrc: CONTACT_SALON_SRC,
+  backgroundAlt:
+    'Sunlit architectural space designed by RMA Architects opening onto lush greenery',
+  heading: 'WORK WITH US',
+  email: 'rmaarchitects.bd@gmail.com',
+  address: '2 DIT Avenue, Motijheel (C/A), Dhaka, Bangladesh',
+  instagramUrl: 'https://www.instagram.com',
+  facebookUrl: 'https://www.facebook.com/rma.architects.bd',
+  newsletterHeading: 'SUBSCRIBE TO OUR NEWSLETTER',
+};
+
+export const DEFAULT_SITE_DATA: PublicSiteData = {
+  entranceSlides: HERO_SLIDES,
+  homeSlides: HERO_SLIDES,
+  projects: PORTFOLIO_PROJECTS,
+  about: DEFAULT_ABOUT_DATA,
+  press: PRESS_ARTICLES,
+  contact: DEFAULT_CONTACT_DATA,
+};
 
 export const CAREER_OPENINGS: CareerOpening[] = [
   {

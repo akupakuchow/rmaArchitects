@@ -13,6 +13,7 @@ interface SubPagesProps {
     | '/press'
     | '/contact'
     | '/work-with-us'
+    | '/admin'
   >;
 }
 

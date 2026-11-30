@@ -1,12 +1,19 @@
 import { useState } from 'react';
-import { PORTFOLIO_PROJECTS } from '../data/architectureData';
+import {
+  PORTFOLIO_PROJECTS,
+  PortfolioProject,
+} from '../data/architectureData';
 import type { AppRoute } from './EntranceLanding';
 
 interface ProjectsPageProps {
   onNavigate: (route: AppRoute) => void;
+  projects?: PortfolioProject[];
 }
 
-export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
+export function ProjectsPage({
+  onNavigate,
+  projects = PORTFOLIO_PROJECTS,
+}: ProjectsPageProps) {
   const [failedIds, setFailedIds] = useState<Record<string, boolean>>({});
 
   return (
@@ -15,7 +22,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
       className="w-full h-full bg-white px-2 sm:px-3 pt-1 pb-2 sm:pb-3"
     >
       <div className="h-full w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 sm:gap-2.5">
-        {PORTFOLIO_PROJECTS.map((project) => {
+        {projects.map((project) => {
           const hasError = Boolean(failedIds[project.slug]);
 
           return (
