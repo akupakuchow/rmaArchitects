@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="24" fill="#FFFFFF"/>
+  <path d="M26 154 V66 H62 C78 66 89 76 89 91 C89 105 79 114 64 116 L91 154 H78 L52 117 H37 V154 Z M37 76 V107 H61 C71 107 78 100 78 91 C78 82 71 76 61 76 Z" fill="#000000"/>
+  <path d="M106 154 V66 H116 L142 114 L168 66 H178 V154 H167 V86 L142 131 L117 86 V154 Z" fill="#000000"/>
+  <path d="M192 154 L216 64 L240 154 H229 L223 130 H209 L203 154 Z M211 120 H221 L216 92 Z" fill="#000000"/>
+  <text x="128" y="192" text-anchor="middle" font-family="'Montserrat', 'Helvetica Neue', Arial, sans-serif" font-weight="300" font-size="25" letter-spacing="4.2" fill="#000000">ARCHITECTS</text>
+</svg>
