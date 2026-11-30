@@ -112,7 +112,7 @@ export default function App() {
   if (route === '/press') {
     return (
       <SiteLayout currentRoute="/press" onNavigate={navigate}>
-        <SelectedPressPage onNavigate={navigate} />
+        <SelectedPressPage />
       </SiteLayout>
     );
   }

@@ -13,10 +13,7 @@ export interface PressArticle {
   id: string;
   publication: string;
   title: string;
-  date: string;
-  issue: string;
-  excerpt: string;
-  relatedSlug?: string;
+  url: string;
 }
 
 export interface CareerOpening {
@@ -240,94 +237,64 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 
 export const PRESS_ARTICLES: PressArticle[] = [
   {
-    id: 'ad-lotus-jade',
-    publication: 'ARCHITECTURAL DIGEST',
-    title: 'RMA Architects Crafts a Serene Sanctuary of Stone and Timber at The Lotus Jade',
-    date: 'October 2026',
-    issue: 'Monograph Feature',
-    excerpt:
-      'An inside look at how Principal Architect Rafia Mariam Ahmed shaped a calm residential and interior composition rooted in local craft and tactile mineral surfaces.',
-    relatedSlug: 'the-lotus-jade',
+    id: 'archidiaries-terracotta-tales',
+    publication: 'ARCHIDIARIES',
+    title: 'Terracotta Tales – RMA Architects',
+    url: 'https://archidiaries.com/projects/terracotta-tales-rma-architects/',
   },
   {
-    id: 'dezeen-gazipur',
-    publication: 'DEZEEN',
-    title: 'Exposed Brick and Green Courtyards Transform the Industrial Campus at Gazipur Factory',
-    date: 'August 2026',
-    issue: 'Industrial Architecture',
-    excerpt:
-      'RMA Architects pairs passive cross-ventilation, shaded brick facades, and planted courtyards to bring architectural dignity to contemporary manufacturing.',
-    relatedSlug: 'gazipur-factory',
+    id: 'archidiaries-practice-profile',
+    publication: 'ARCHIDIARIES',
+    title: 'Practice Profile: RMA Architects',
+    url: 'https://archidiaries.com/practices/rma-architects/',
   },
   {
-    id: 'archdaily-gala',
-    publication: 'ARCHDAILY',
-    title: 'Gala Makeover Studio: Sculptural Plaster Volumes and Calibrated Daylight in Dhaka',
-    date: 'July 2026',
-    issue: 'Interior Architecture',
-    excerpt:
-      'Custom millwork elevations, arched portals, and diffused ambient lighting define RMA Architects’ luminous commercial studio interior.',
-    relatedSlug: 'gala-makeover-studio',
+    id: 'tbs-gala-wellness',
+    publication: 'THE BUSINESS STANDARD',
+    title: 'Gala Wellness Centre and Spa: Rustic, Minimalistic and Contemporary',
+    url: 'https://www.tbsnews.net/features/habitat/gala-wellness-centre-and-spa-rustic-minimalistic-and-contemporary',
   },
   {
-    id: 'elle-decor-gala-2',
-    publication: 'ELLE DECOR',
-    title: 'Inside the Flagship Expansion of Gala Makeover Studio by RMA Architects',
-    date: 'May 2026',
-    issue: 'Design & Craft',
-    excerpt:
-      'Honed travertine, textured lime plaster, and restrained brass detailing create an atmosphere of effortless spatial calm.',
-    relatedSlug: 'gala-makeover-studio-2',
+    id: 'showcase-soothing-serenity',
+    publication: 'SHOWCASE MAGAZINE',
+    title: 'Soothing Serenity',
+    url: 'https://www.showcase.com.bd/soothing-serenity/',
   },
   {
-    id: 'robb-report-lotus',
-    publication: 'ROBB REPORT',
-    title: 'Material Silence and Context: The Architectural Language of The Lotus Jade',
-    date: 'April 2026',
-    issue: 'Design & Architecture',
-    excerpt:
-      'Every stone slab, custom timber detail, and landscaped threshold inside The Lotus Jade reflects RMA Architects’ holistic design ethos.',
-    relatedSlug: 'the-lotus-jade',
+    id: 'showcase-8th-inspiring',
+    publication: 'SHOWCASE MAGAZINE',
+    title: '8th Inspiring Architecture Practice',
+    url: 'https://www.showcase.com.bd/8th-inspiring-architecture-practice/',
   },
   {
-    id: 'wallpaper-gazipur',
-    publication: 'WALLPAPER*',
-    title: 'Climate-Responsive Brick and Courtyard Geometry at Gazipur Factory',
-    date: 'February 2026',
-    issue: 'Architecture Special',
-    excerpt:
-      'By weaving nature directly into the structural grid, RMA Architects demonstrates how industrial architecture can breathe with its surrounding landscape.',
-    relatedSlug: 'gazipur-factory',
+    id: 'ceramic-bd-4th-issue',
+    publication: 'CERAMIC BANGLADESH',
+    title: '4th Issue Feature: RMA Architects',
+    url: 'https://ceramicbangladesh.com/category/4th-issue/',
   },
   {
-    id: 'ad-studio-profile',
-    publication: 'AD',
-    title: 'Rafia Mariam Ahmed on Building Contextually Rooted Architecture Since 2012',
-    date: 'December 2025',
-    issue: 'Architects to Watch',
-    excerpt:
-      'From local heritage and craftsmanship to international commissions, RMA Architects champions architecture that honors both nature and place.',
-    relatedSlug: 'the-lotus-jade',
+    id: 'daily-star-emerald',
+    publication: 'THE DAILY STAR',
+    title: 'Inside Look: Emerald Restaurants',
+    url: 'https://www.thedailystar.net/business/news/inside-look-emerald-restaurants-1872760',
   },
   {
-    id: 'domus-gala',
-    publication: 'DOMUS',
-    title: 'Tactile Thresholds: Commercial Interior Restraint at Gala Makeover Studio',
-    date: 'September 2025',
-    issue: 'Issue 1102',
-    excerpt:
-      'A closer study of circulation, acoustic calm, and mineral surface materiality inside RMA Architects’ Dhaka studio commissions.',
-    relatedSlug: 'gala-makeover-studio',
+    id: 'tbs-furniture-evolution',
+    publication: 'THE BUSINESS STANDARD',
+    title: 'Embracing the Modern Evolution of Furniture Design in Bangladesh',
+    url: 'https://www.tbsnews.net/features/habitat/embracing-modern-evolution-furniture-design-bangladesh-595782',
   },
   {
-    id: 'elle-decor-heritage',
-    publication: 'ELLE DECOR',
-    title: 'Rooted in Culture and Landscape: Inside RMA Architects’ Dhaka Practice',
-    date: 'June 2025',
-    issue: 'Global Studios',
-    excerpt:
-      'Operating from Motijheel, RMA Architects bridges architecture, interior design, and landscape into cohesive, timeless environments.',
-    relatedSlug: 'gala-makeover-studio-2',
+    id: 'tbs-boutique-online',
+    publication: 'THE BUSINESS STANDARD',
+    title: 'How Boutique Online Stores Are Redefining the Furniture Industry',
+    url: 'https://www.tbsnews.net/features/habitat/how-boutique-online-stores-are-redefining-furniture-industry-1048241',
+  },
+  {
+    id: 'prantography-thai-emerald',
+    publication: 'PRANTOGRAPHY',
+    title: 'Architecture & Interior: Thai Emerald',
+    url: 'https://prantography.com/architecture-interior/thai-emerald/',
   },
 ];
 
