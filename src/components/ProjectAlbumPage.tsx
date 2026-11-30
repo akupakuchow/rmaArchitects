@@ -64,12 +64,8 @@ export function ProjectAlbumPage({
       ? lightboxIndex % totalPhotos
       : null;
 
-  const leftPhoto =
+  const activePhoto =
     safeLightboxIndex !== null ? project.album[safeLightboxIndex] : null;
-  const rightPhoto =
-    safeLightboxIndex !== null
-      ? project.album[(safeLightboxIndex + 1) % totalPhotos]
-      : null;
 
   const thumbWidthPct = totalPhotos > 0 ? 100 / totalPhotos : 100;
   const thumbOffsetPct =
@@ -191,71 +187,59 @@ export function ProjectAlbumPage({
         </aside>
       </div>
 
-      {/* Full-Screen Split Photo Lightbox (sits cleanly between fixed white header & footer) */}
-      {leftPhoto && rightPhoto && safeLightboxIndex !== null && (
+      {/* Single-Image Uncropped Lightbox Viewer (between fixed white header & footer) */}
+      {activePhoto && safeLightboxIndex !== null && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`${project.title} split photograph viewer`}
-          className="fixed inset-x-0 top-12 sm:top-[52px] bottom-9 sm:bottom-10 z-30 bg-white flex flex-col px-1 sm:px-2 pt-0.5 pb-1"
+          aria-label={`${project.title} photograph viewer`}
+          className="fixed inset-x-0 top-12 sm:top-[52px] bottom-9 sm:bottom-10 z-30 bg-[#F5F3EE] flex flex-col"
         >
-          {/* Two side-by-side architectural photos separated by a thin white center gap */}
-          <div className="relative flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-1 sm:gap-1.5">
-            {/* Left Photo */}
-            <div className="relative h-full w-full overflow-hidden bg-[#1a1a18]">
-              <img
-                key={leftPhoto.id}
-                src={leftPhoto.src}
-                alt={leftPhoto.alt}
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover object-center transition-opacity duration-300"
-              />
-            </div>
-
-            {/* Right Photo */}
-            <div className="relative hidden md:block h-full w-full overflow-hidden bg-[#1a1a18]">
-              <img
-                key={rightPhoto.id}
-                src={rightPhoto.src}
-                alt={rightPhoto.alt}
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover object-center transition-opacity duration-300"
-              />
-            </div>
+          {/* Main Uncropped Photo Stage */}
+          <div className="relative flex-1 min-h-0 w-full flex items-center justify-center p-6 md:p-10">
+            <img
+              key={activePhoto.id}
+              src={activePhoto.src}
+              alt={activePhoto.alt}
+              referrerPolicy="no-referrer"
+              className="object-contain max-w-full max-h-full select-none transition-opacity duration-300"
+            />
 
             {/* Top-right Close ("✕") Button */}
             <button
               type="button"
               onClick={closeLightbox}
-              aria-label="Close split photo viewer"
-              className="absolute top-3.5 right-3.5 z-20 flex h-10 w-10 items-center justify-center text-white/90 hover:text-white transition-colors drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)] cursor-pointer focus-visible:outline-1 focus-visible:outline-white"
+              aria-label="Close photo viewer"
+              className="absolute top-4 right-4 sm:top-5 sm:right-6 z-20 flex h-10 w-10 items-center justify-center text-[#1c1c1c]/70 hover:text-[#1c1c1c] transition-colors cursor-pointer focus-visible:outline-1 focus-visible:outline-[#1c1c1c]"
             >
               <X className="h-5 w-5" strokeWidth={1.5} />
             </button>
 
-            {/* Bottom-right Left/Right Navigation Arrows */}
-            <div className="absolute bottom-3.5 right-3.5 z-20 flex items-center gap-1">
-              <button
-                type="button"
-                onClick={showPrevPhoto}
-                aria-label="Previous project photograph"
-                className="flex h-10 w-10 items-center justify-center text-white/75 hover:text-white transition-colors drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)] cursor-pointer focus-visible:outline-1 focus-visible:outline-white"
-              >
-                <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
-              </button>
-              <button
-                type="button"
-                onClick={showNextPhoto}
-                aria-label="Next project photograph"
-                className="flex h-10 w-10 items-center justify-center text-white/90 hover:text-white transition-colors drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)] cursor-pointer focus-visible:outline-1 focus-visible:outline-white"
-              >
-                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-              </button>
-            </div>
+            {/* Left / Right Navigation Arrows ("←" / "→") */}
+            {totalPhotos > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={showPrevPhoto}
+                  aria-label="Previous project photograph"
+                  className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center text-[#1c1c1c]/65 hover:text-[#1c1c1c] transition-colors cursor-pointer focus-visible:outline-1 focus-visible:outline-[#1c1c1c]"
+                >
+                  <ArrowLeft className="h-5 w-5" strokeWidth={1.5} />
+                </button>
+                <button
+                  type="button"
+                  onClick={showNextPhoto}
+                  aria-label="Next project photograph"
+                  className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center text-[#1c1c1c]/65 hover:text-[#1c1c1c] transition-colors cursor-pointer focus-visible:outline-1 focus-visible:outline-[#1c1c1c]"
+                >
+                  <ArrowRight className="h-5 w-5" strokeWidth={1.5} />
+                </button>
+              </>
+            )}
           </div>
 
           {/* Minimal Horizontal Progress Scrollbar along the bottom edge */}
-          <div className="pt-1.5 pb-0.5 px-1">
+          <div className="px-6 md:px-10 pb-2.5 pt-0.5 flex items-center gap-4">
             <div
               role="slider"
               tabIndex={0}
@@ -275,16 +259,19 @@ export function ProjectAlbumPage({
                 if (e.key === 'ArrowRight') showNextPhoto();
                 if (e.key === 'ArrowLeft') showPrevPhoto();
               }}
-              className="relative h-[5px] w-full bg-[#f0efec] rounded-full cursor-pointer overflow-hidden"
+              className="relative h-[4px] flex-1 bg-[#e4e0d7] rounded-full cursor-pointer overflow-hidden"
             >
               <div
                 style={{
                   width: `${thumbWidthPct}%`,
                   left: `${thumbOffsetPct}%`,
                 }}
-                className="absolute top-0 bottom-0 rounded-full bg-[#a8a59f] transition-all duration-300 ease-out"
+                className="absolute top-0 bottom-0 rounded-full bg-[#8e897f] transition-all duration-300 ease-out"
               />
             </div>
+            <span className="text-[10.5px] tracking-[0.14em] text-[#5c5a55] tabular-nums shrink-0">
+              {safeLightboxIndex + 1} / {totalPhotos}
+            </span>
           </div>
         </div>
       )}
