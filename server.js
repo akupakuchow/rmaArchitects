@@ -28,6 +28,31 @@ function ensureSiteDataInitialized() {
   try {
     const raw = fs.readFileSync(SITE_DATA_PATH, 'utf8');
     const parsed = JSON.parse(raw);
+    const rawProjects = Array.isArray(parsed.projects)
+      ? parsed.projects
+      : defaults.projects;
+    const defaultCategoryBySlug = new Map(
+      (defaults.projects || []).map((p) => [p.slug, p.category])
+    );
+    const categories = Array.isArray(parsed.categories)
+      ? parsed.categories
+      : defaults.categories;
+
+    let needsBackfillSave = !Array.isArray(parsed.categories);
+    const projects = rawProjects.map((proj) => {
+      if (typeof proj?.category === 'string' && proj.category.trim()) {
+        return proj;
+      }
+      needsBackfillSave = true;
+      return {
+        ...proj,
+        category:
+          defaultCategoryBySlug.get(proj?.slug) ||
+          categories[0] ||
+          'RESIDENCE',
+      };
+    });
+
     const merged = {
       ...defaults,
       ...parsed,
@@ -39,13 +64,17 @@ function ensureSiteDataInitialized() {
       homeSlides: Array.isArray(parsed.homeSlides)
         ? parsed.homeSlides
         : defaults.homeSlides,
-      projects: Array.isArray(parsed.projects) ? parsed.projects : defaults.projects,
+      categories,
+      projects,
       press: Array.isArray(parsed.press) ? parsed.press : defaults.press,
       inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : [],
       newsletterSubscribers: Array.isArray(parsed.newsletterSubscribers)
         ? parsed.newsletterSubscribers
         : [],
     };
+    if (needsBackfillSave) {
+      writeSiteData(merged);
+    }
     return merged;
   } catch {
     fs.writeFileSync(SITE_DATA_PATH, JSON.stringify(defaults, null, 2), 'utf8');
@@ -352,6 +381,7 @@ app.get('/api/site-data', (_req, res) => {
   res.json({
     entranceSlides: data.entranceSlides,
     homeSlides: data.homeSlides,
+    categories: data.categories,
     projects: data.projects,
     about: data.about,
     press: data.press,
@@ -609,9 +639,15 @@ app.post('/api/admin/projects', requireAdmin, (req, res) => {
     });
   }
 
+  const projectCategory =
+    sanitizeText(req.body?.category, 80).toUpperCase() ||
+    (data.categories || [])[0] ||
+    'RESIDENCE';
+
   const project = {
     slug,
     title,
+    category: projectCategory,
     location: sanitizeText(req.body?.location, 160) || 'Dhaka, Bangladesh',
     year: sanitizeText(req.body?.year, 24) || String(new Date().getFullYear()),
     area: sanitizeText(req.body?.area, 80) || 'TBD',
@@ -676,6 +712,10 @@ app.put('/api/admin/projects/:slug', requireAdmin, (req, res) => {
   const updated = {
     ...current,
     title: nextTitle,
+    category:
+      req.body?.category !== undefined
+        ? sanitizeText(req.body.category, 80).toUpperCase()
+        : current.category || '',
     location:
       req.body?.location !== undefined
         ? sanitizeText(req.body.location, 160)
@@ -742,6 +782,55 @@ app.delete('/api/admin/projects/:slug', requireAdmin, (req, res) => {
   deleteOrphanedUploads(prevRefs, data);
 
   return res.json({ ok: true, projects: data.projects });
+});
+
+// Protected: Project Categories CRUD
+app.post('/api/admin/categories', requireAdmin, (req, res) => {
+  const name = sanitizeText(req.body?.name, 80).toUpperCase();
+  if (!name) {
+    return res.status(400).json({ error: 'Category name is required.' });
+  }
+  if (name === 'ALL') {
+    return res.status(400).json({ error: '"ALL" is reserved for viewing all projects.' });
+  }
+
+  const data = readSiteData();
+  const categories = Array.isArray(data.categories) ? data.categories : [];
+  if (categories.includes(name)) {
+    return res.status(409).json({ error: `Category "${name}" already exists.` });
+  }
+
+  data.categories = [...categories, name];
+  writeSiteData(data);
+
+  return res.status(201).json({ ok: true, category: name, categories: data.categories });
+});
+
+app.delete('/api/admin/categories/:name', requireAdmin, (req, res) => {
+  const target = sanitizeText(decodeURIComponent(req.params.name || ''), 80).toUpperCase();
+  if (!target) {
+    return res.status(400).json({ error: 'Category name is required.' });
+  }
+
+  const data = readSiteData();
+  const categories = Array.isArray(data.categories) ? data.categories : [];
+  if (!categories.includes(target)) {
+    return res.status(404).json({ error: 'Category not found.' });
+  }
+
+  const inUse = (data.projects || []).some(
+    (p) => String(p.category || '').toUpperCase() === target
+  );
+  if (inUse) {
+    return res.status(409).json({
+      error: `Category "${target}" is assigned to one or more albums. Reassign those albums before deleting.`,
+    });
+  }
+
+  data.categories = categories.filter((c) => c !== target);
+  writeSiteData(data);
+
+  return res.json({ ok: true, categories: data.categories });
 });
 
 // Protected: Update About Page

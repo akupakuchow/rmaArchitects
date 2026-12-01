@@ -36,6 +36,7 @@ export interface PortfolioAlbumPhoto {
 export interface PortfolioProject {
   slug: string;
   title: string;
+  category: string;
   location: string;
   year: string;
   area: string;
@@ -94,6 +95,7 @@ export interface NewsletterSubscriber {
 export interface PublicSiteData {
   entranceSlides: ArchitecturalSlide[];
   homeSlides: ArchitecturalSlide[];
+  categories: string[];
   projects: PortfolioProject[];
   about: AboutData;
   press: PressArticle[];
@@ -104,6 +106,13 @@ export interface FullSiteData extends PublicSiteData {
   inquiries: InquiryItem[];
   newsletterSubscribers: NewsletterSubscriber[];
 }
+
+export const DEFAULT_CATEGORIES: string[] = [
+  'RESIDENCE',
+  'RESTAURANT',
+  'COMMERCIAL',
+  'WELLNESS',
+];
 
 export const PRINCIPALS_PORTRAIT_SRC = '/images/rafia-portrait.jpg';
 
@@ -203,6 +212,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     slug: 'the-lotus-jade',
     title: 'THE LOTUS JADE',
+    category: 'RESIDENCE',
     location: 'Dhaka, Bangladesh',
     year: '2026',
     area: '7,800 sq ft',
@@ -222,6 +232,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     slug: 'gazipur-factory',
     title: 'GAZIPUR FACTORY',
+    category: 'COMMERCIAL',
     location: 'Gazipur, Bangladesh',
     year: '2025',
     area: '64,000 sq ft',
@@ -241,6 +252,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     slug: 'gala-makeover-studio',
     title: 'GALA MAKEOVER STUDIO',
+    category: 'WELLNESS',
     location: 'Dhaka, Bangladesh',
     year: '2026',
     area: '4,200 sq ft',
@@ -265,6 +277,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     slug: 'gala-makeover-studio-2',
     title: 'GALA MAKEOVER STUDIO',
+    category: 'WELLNESS',
     location: 'Dhaka, Bangladesh',
     year: '2026',
     area: '5,100 sq ft',
@@ -378,6 +391,7 @@ export const DEFAULT_CONTACT_DATA: ContactData = {
 export const DEFAULT_SITE_DATA: PublicSiteData = {
   entranceSlides: HERO_SLIDES,
   homeSlides: HERO_SLIDES,
+  categories: DEFAULT_CATEGORIES,
   projects: PORTFOLIO_PROJECTS,
   about: DEFAULT_ABOUT_DATA,
   press: PRESS_ARTICLES,

@@ -103,6 +103,12 @@
       "summary": "Architecture, interior design, and landscaping crafted to reflect surrounding nature and cultural context."
     }
   ],
+  "categories": [
+    "RESIDENCE",
+    "RESTAURANT",
+    "COMMERCIAL",
+    "WELLNESS"
+  ],
   "projects": [
     {
       "slug": "the-lotus-jade",
@@ -345,7 +351,8 @@
           "caption": "The Lotus Jade · Plate 32",
           "rowAspect": "landscape"
         }
-      ]
+      ],
+      "category": "RESIDENCE"
     },
     {
       "slug": "gazipur-factory",
@@ -553,7 +560,8 @@
           "caption": "Gazipur Factory · Plate 27",
           "rowAspect": "landscape"
         }
-      ]
+      ],
+      "category": "COMMERCIAL"
     },
     {
       "slug": "gala-makeover-studio",
@@ -852,7 +860,8 @@
           "caption": "Gala Makeover Studio · Plate 40",
           "rowAspect": "portrait"
         }
-      ]
+      ],
+      "category": "WELLNESS"
     },
     {
       "slug": "gala-makeover-studio-2",
@@ -1130,7 +1139,8 @@
           "caption": "Gala Makeover Studio · Plate 37",
           "rowAspect": "landscape"
         }
-      ]
+      ],
+      "category": "WELLNESS"
     }
   ],
   "about": {

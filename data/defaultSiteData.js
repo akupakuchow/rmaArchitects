@@ -84,10 +84,12 @@ export function createDefaultSiteData() {
   return {
     entranceSlides: DEFAULT_HERO_SLIDES.map((s) => ({ ...s })),
     homeSlides: DEFAULT_HERO_SLIDES.map((s) => ({ ...s })),
+    categories: ['RESIDENCE', 'RESTAURANT', 'COMMERCIAL', 'WELLNESS'],
     projects: [
       {
         slug: 'the-lotus-jade',
         title: 'THE LOTUS JADE',
+        category: 'RESIDENCE',
         location: 'Dhaka, Bangladesh',
         year: '2026',
         area: '7,800 sq ft',
@@ -107,6 +109,7 @@ export function createDefaultSiteData() {
       {
         slug: 'gazipur-factory',
         title: 'GAZIPUR FACTORY',
+        category: 'COMMERCIAL',
         location: 'Gazipur, Bangladesh',
         year: '2025',
         area: '64,000 sq ft',
@@ -126,6 +129,7 @@ export function createDefaultSiteData() {
       {
         slug: 'gala-makeover-studio',
         title: 'GALA MAKEOVER STUDIO',
+        category: 'WELLNESS',
         location: 'Dhaka, Bangladesh',
         year: '2026',
         area: '4,200 sq ft',
@@ -145,6 +149,7 @@ export function createDefaultSiteData() {
       {
         slug: 'gala-makeover-studio-2',
         title: 'GALA MAKEOVER STUDIO',
+        category: 'WELLNESS',
         location: 'Dhaka, Bangladesh',
         year: '2026',
         area: '5,100 sq ft',

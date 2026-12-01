@@ -404,13 +404,13 @@ export function WorkWithUsPage({
                   </label>
                   <label className="block space-y-1.5">
                     <span className="text-[11px] uppercase tracking-[0.16em] text-[#4a4a4a]">
-                      Estimated Budget
+                      Estimated Budget (BDT)
                     </span>
                     <input
                       type="text"
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
-                      placeholder="e.g., $150k – $500k"
+                      placeholder="e.g., ৳50 Lakh - ৳2 Crore (BDT)"
                       className="w-full border-b border-[#1c1c1c]/35 bg-transparent py-2 text-sm text-[#1c1c1c] focus:border-[#1c1c1c] focus:outline-none"
                     />
                   </label>

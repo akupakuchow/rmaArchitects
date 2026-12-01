@@ -76,6 +76,9 @@ export default function App() {
           homeSlides: Array.isArray(data.homeSlides)
             ? data.homeSlides
             : prev.homeSlides,
+          categories: Array.isArray(data.categories)
+            ? data.categories
+            : prev.categories,
           projects: Array.isArray(data.projects) ? data.projects : prev.projects,
           about: data.about ? data.about : prev.about,
           press: Array.isArray(data.press) ? data.press : prev.press,
@@ -152,7 +155,11 @@ export default function App() {
   if (route === '/projects') {
     return (
       <SiteLayout currentRoute="/projects" onNavigate={navigate} splitViewport>
-        <ProjectsPage onNavigate={navigate} projects={siteData.projects} />
+        <ProjectsPage
+          onNavigate={navigate}
+          projects={siteData.projects}
+          categories={siteData.categories}
+        />
       </SiteLayout>
     );
   }

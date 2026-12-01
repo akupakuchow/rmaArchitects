@@ -70,13 +70,17 @@ export function AdminDashboard({
   const [homeSlides, setHomeSlides] = useState<ArchitecturalSlide[]>([]);
   const [savingSliders, setSavingSliders] = useState(false);
 
-  // Projects state
+  // Projects & Categories state
+  const [categories, setCategories] = useState<string[]>([]);
+  const [newCategoryName, setNewCategoryName] = useState('');
+  const [addingCategory, setAddingCategory] = useState(false);
   const [selectedSlug, setSelectedSlug] = useState<string>('');
   const [projectDraft, setProjectDraft] = useState<PortfolioProject | null>(null);
   const [savingProject, setSavingProject] = useState(false);
   const [creatingProject, setCreatingProject] = useState(false);
   const [confirmDeleteSlug, setConfirmDeleteSlug] = useState<string | null>(null);
   const [newProjectTitle, setNewProjectTitle] = useState('');
+  const [newProjectCategory, setNewProjectCategory] = useState('');
   const [newProjectLocation, setNewProjectLocation] = useState('Dhaka, Bangladesh');
   const [newProjectYear, setNewProjectYear] = useState('2026');
   const [newProjectOverview, setNewProjectOverview] = useState('');
@@ -155,6 +159,9 @@ export function AdminDashboard({
       setDashboard(data);
       setEntranceSlides(data.entranceSlides || []);
       setHomeSlides(data.homeSlides || []);
+      const cats: string[] = Array.isArray(data.categories) ? data.categories : [];
+      setCategories(cats);
+      setNewProjectCategory((prev) => prev || cats[0] || '');
       setAboutDraft(data.about || null);
       setPressList(data.press || []);
       setContactDraft(data.contact || null);
@@ -405,6 +412,7 @@ export function AdminDashboard({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           title: newProjectTitle,
+          category: newProjectCategory || categories[0] || '',
           location: newProjectLocation,
           year: newProjectYear,
           overview: newProjectOverview,
@@ -417,6 +425,7 @@ export function AdminDashboard({
       setDashboard((prev) => (prev ? { ...prev, projects: data.projects } : prev));
       setCreatingProject(false);
       setNewProjectTitle('');
+      setNewProjectCategory(categories[0] || '');
       setNewProjectOverview('');
       setNewProjectCoverSrc('');
       setNewProjectGallery([]);
@@ -448,6 +457,48 @@ export function AdminDashboard({
       notify('success', 'Project album removed.');
     } catch (err) {
       notify('error', err instanceof Error ? err.message : 'Failed to delete project.');
+    }
+  };
+
+  const handleAddCategory = async (e: FormEvent) => {
+    e.preventDefault();
+    const formatted = newCategoryName.trim().toUpperCase();
+    if (!formatted) return;
+    setAddingCategory(true);
+    try {
+      const res = await authFetch('/api/admin/categories', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: formatted }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Failed to add category.');
+      setCategories(data.categories);
+      setDashboard((prev) => (prev ? { ...prev, categories: data.categories } : prev));
+      setNewCategoryName('');
+      await onSiteDataUpdated();
+      notify('success', `Category "${data.category}" added.`);
+    } catch (err) {
+      notify('error', err instanceof Error ? err.message : 'Unable to add category.');
+    } finally {
+      setAddingCategory(false);
+    }
+  };
+
+  const handleDeleteCategory = async (name: string) => {
+    try {
+      const res = await authFetch(
+        `/api/admin/categories/${encodeURIComponent(name)}`,
+        { method: 'DELETE' }
+      );
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Failed to delete category.');
+      setCategories(data.categories);
+      setDashboard((prev) => (prev ? { ...prev, categories: data.categories } : prev));
+      await onSiteDataUpdated();
+      notify('success', `Category "${name}" removed.`);
+    } catch (err) {
+      notify('error', err instanceof Error ? err.message : 'Unable to delete category.');
     }
   };
 
@@ -996,6 +1047,70 @@ export function AdminDashboard({
                   </button>
                 </div>
 
+                {/* Manage Categories Bar */}
+                <div className="bg-white border border-black/10 p-5 space-y-4">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                      <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1c1c1c]">
+                        Manage Categories
+                      </h2>
+                      <p className="mt-0.5 text-[11px] text-[#5c5a55]">
+                        Add uppercase filter tabs or remove categories not assigned to any album.
+                      </p>
+                    </div>
+
+                    <form
+                      onSubmit={handleAddCategory}
+                      className="flex items-center gap-2.5 w-full md:w-auto"
+                    >
+                      <input
+                        type="text"
+                        value={newCategoryName}
+                        onChange={(e) =>
+                          setNewCategoryName(e.target.value.toUpperCase())
+                        }
+                        placeholder="NEW CATEGORY (E.G. CULTURAL)"
+                        className="flex-1 md:w-64 border-b border-black/25 bg-transparent py-1.5 text-xs uppercase tracking-[0.14em] text-[#1c1c1c] placeholder:text-[#8a867e] focus:border-[#1c1c1c] focus:outline-none"
+                      />
+                      <button
+                        type="submit"
+                        disabled={addingCategory || !newCategoryName.trim()}
+                        className="border border-[#1c1c1c] bg-[#1c1c1c] px-4 py-1.5 text-[10.5px] uppercase tracking-[0.18em] text-white hover:bg-transparent hover:text-[#1c1c1c] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        {addingCategory ? 'Adding...' : 'Add Category'}
+                      </button>
+                    </form>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    {categories.map((cat) => {
+                      const usageCount = (dashboard?.projects || []).filter(
+                        (p) => String(p.category || '').toUpperCase() === cat
+                      ).length;
+                      return (
+                        <div
+                          key={cat}
+                          className="inline-flex items-center gap-2 border border-black/15 bg-[#F5F3EE] px-3 py-1.5 text-[10.5px] uppercase tracking-[0.18em] text-[#1c1c1c]"
+                        >
+                          <span>{cat}</span>
+                          <span className="text-[#66635c]">({usageCount})</span>
+                          {usageCount === 0 && (
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteCategory(cat)}
+                              aria-label={`Delete unused category ${cat}`}
+                              title="Delete unused category"
+                              className="ml-0.5 text-[#8a2c2c] hover:opacity-70 cursor-pointer"
+                            >
+                              <Trash2 className="h-3 w-3" />
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 {creatingProject ? (
                   <form
                     onSubmit={handleCreateProject}
@@ -1032,17 +1147,36 @@ export function AdminDashboard({
                       </label>
                     </div>
 
-                    <label className="block space-y-1">
-                      <span className="text-[11px] uppercase tracking-[0.16em] text-[#555]">
-                        Location
-                      </span>
-                      <input
-                        type="text"
-                        value={newProjectLocation}
-                        onChange={(e) => setNewProjectLocation(e.target.value)}
-                        className="w-full border-b border-black/25 py-1.5 text-sm focus:border-black focus:outline-none"
-                      />
-                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <label className="block space-y-1">
+                        <span className="text-[11px] uppercase tracking-[0.16em] text-[#555]">
+                          Category
+                        </span>
+                        <select
+                          value={newProjectCategory}
+                          onChange={(e) => setNewProjectCategory(e.target.value)}
+                          className="w-full border-b border-black/25 bg-transparent py-1.5 text-sm uppercase tracking-[0.1em] focus:border-black focus:outline-none"
+                        >
+                          {categories.map((cat) => (
+                            <option key={cat} value={cat}>
+                              {cat}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+
+                      <label className="block space-y-1">
+                        <span className="text-[11px] uppercase tracking-[0.16em] text-[#555]">
+                          Location
+                        </span>
+                        <input
+                          type="text"
+                          value={newProjectLocation}
+                          onChange={(e) => setNewProjectLocation(e.target.value)}
+                          className="w-full border-b border-black/25 py-1.5 text-sm focus:border-black focus:outline-none"
+                        />
+                      </label>
+                    </div>
 
                     <label className="block space-y-1">
                       <span className="text-[11px] uppercase tracking-[0.16em] text-[#555]">
@@ -1171,7 +1305,7 @@ export function AdminDashboard({
                                 {proj.title}
                               </p>
                               <p className="text-[11px] text-[#5c5a55]">
-                                {proj.album.length} photos · {proj.year}
+                                {proj.category || 'UNCATEGORIZED'} · {proj.album.length} photos
                               </p>
                             </div>
                           </button>
@@ -1254,7 +1388,7 @@ export function AdminDashboard({
                             </div>
 
                             <div className="flex-1 space-y-4">
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <label className="block space-y-1">
                                   <span className="text-[10.5px] uppercase tracking-[0.16em] text-[#555]">
                                     Title
@@ -1271,6 +1405,33 @@ export function AdminDashboard({
                                     }
                                     className="w-full border-b border-black/25 py-1 text-sm focus:border-black focus:outline-none"
                                   />
+                                </label>
+                                <label className="block space-y-1">
+                                  <span className="text-[10.5px] uppercase tracking-[0.16em] text-[#555]">
+                                    Category
+                                  </span>
+                                  <select
+                                    value={projectDraft.category || ''}
+                                    onChange={(e) =>
+                                      setProjectDraft({
+                                        ...projectDraft,
+                                        category: e.target.value,
+                                      })
+                                    }
+                                    className="w-full border-b border-black/25 bg-transparent py-1 text-sm uppercase tracking-[0.08em] focus:border-black focus:outline-none"
+                                  >
+                                    {projectDraft.category &&
+                                      !categories.includes(projectDraft.category) && (
+                                        <option value={projectDraft.category}>
+                                          {projectDraft.category}
+                                        </option>
+                                      )}
+                                    {categories.map((cat) => (
+                                      <option key={cat} value={cat}>
+                                        {cat}
+                                      </option>
+                                    ))}
+                                  </select>
                                 </label>
                                 <label className="block space-y-1">
                                   <span className="text-[10.5px] uppercase tracking-[0.16em] text-[#555]">
