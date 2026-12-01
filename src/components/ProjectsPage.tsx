@@ -39,10 +39,10 @@ export function ProjectsPage({
       className="w-full h-full bg-white flex flex-col"
     >
       {/* Top-Right Minimal Horizontal Category Filter Bar */}
-      <div className="shrink-0 flex justify-end items-center px-6 py-3 bg-white border-b border-[#EFECE6] overflow-x-auto no-scrollbar">
+      <div className="shrink-0 flex justify-start md:justify-end items-center w-full px-4 md:px-6 py-3 bg-white border-b border-[#EFECE6] overflow-x-auto whitespace-nowrap [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
         <nav
           aria-label="Filter projects by category"
-          className="flex items-center gap-3 sm:gap-4"
+          className="flex items-center gap-3 sm:gap-4 shrink-0"
         >
           {filterItems.map((category, idx) => {
             const isActive = currentFilter === category;
@@ -55,7 +55,7 @@ export function ProjectsPage({
                   type="button"
                   onClick={() => setActiveCategory(category)}
                   aria-pressed={isActive}
-                  className={`font-display uppercase text-[11px] font-medium tracking-[0.2em] pb-0.5 transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-1 focus-visible:outline-[#1C1C1C] ${
+                  className={`shrink-0 font-display uppercase text-[11px] font-medium tracking-[0.2em] pb-0.5 transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-1 focus-visible:outline-[#1C1C1C] ${
                     isActive
                       ? 'border-b border-[#1C1C1C] text-[#1C1C1C]'
                       : 'border-b border-transparent text-neutral-400 hover:text-[#1C1C1C]'
@@ -66,7 +66,7 @@ export function ProjectsPage({
                 {idx < filterItems.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className="text-[10px] text-[#141414]/25 select-none"
+                    className="shrink-0 text-[10px] text-[#141414]/25 select-none"
                   >
                     |
                   </span>

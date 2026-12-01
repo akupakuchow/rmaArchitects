@@ -162,7 +162,7 @@ export function EntranceLanding({
             }}
             className="whitespace-nowrap shrink-0 py-1 text-white/90 hover:text-white transition-colors duration-200 relative after:content-[''] after:absolute after:left-0 after:bottom-0.5 after:w-full after:h-px after:bg-white after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 focus-visible:outline-1 focus-visible:outline-white"
           >
-            THE ARCHITECTURE FIRM
+            PROJECT
           </a>
 
           <span aria-hidden="true" className="text-white/60 font-normal select-none">
