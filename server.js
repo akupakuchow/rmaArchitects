@@ -10,14 +10,22 @@ import { createDefaultSiteData } from './data/defaultSiteData.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const DATA_DIR = path.join(__dirname, 'data');
-const UPLOADS_DIR = path.join(__dirname, 'uploads');
+const envStorageDir = String(process.env.STORAGE_DIR || '').trim();
+const localStorageDir = path.join(__dirname, 'storage');
+const BASE_STORAGE_DIR = envStorageDir
+  ? path.resolve(envStorageDir)
+  : fs.existsSync(localStorageDir)
+    ? localStorageDir
+    : __dirname;
+
+const DATA_DIR = path.join(BASE_STORAGE_DIR, 'data');
+const UPLOAD_DIR = path.join(BASE_STORAGE_DIR, 'uploads');
 const DIST_DIR = path.join(__dirname, 'dist');
 const SITE_DATA_PATH = path.join(DATA_DIR, 'siteData.json');
 const ADMIN_AUTH_PATH = path.join(DATA_DIR, 'adminAuth.json');
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
-fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 function ensureSiteDataInitialized() {
   const defaults = createDefaultSiteData();
@@ -38,12 +46,10 @@ function ensureSiteDataInitialized() {
       ? parsed.categories
       : defaults.categories;
 
-    let needsBackfillSave = !Array.isArray(parsed.categories);
     const projects = rawProjects.map((proj) => {
       if (typeof proj?.category === 'string' && proj.category.trim()) {
         return proj;
       }
-      needsBackfillSave = true;
       return {
         ...proj,
         category:
@@ -53,7 +59,7 @@ function ensureSiteDataInitialized() {
       };
     });
 
-    const merged = {
+    return {
       ...defaults,
       ...parsed,
       about: { ...defaults.about, ...(parsed.about || {}) },
@@ -72,12 +78,8 @@ function ensureSiteDataInitialized() {
         ? parsed.newsletterSubscribers
         : [],
     };
-    if (needsBackfillSave) {
-      writeSiteData(merged);
-    }
-    return merged;
-  } catch {
-    fs.writeFileSync(SITE_DATA_PATH, JSON.stringify(defaults, null, 2), 'utf8');
+  } catch (err) {
+    console.error('Error reading existing siteData.json; leaving file untouched:', err);
     return defaults;
   }
 }
@@ -295,8 +297,8 @@ function deleteOrphanedUploads(candidateUrls, currentSiteData) {
     if (typeof url !== 'string' || !url.startsWith('/uploads/')) continue;
     if (stillReferenced.has(url)) continue;
     const filename = path.basename(url);
-    const resolved = path.resolve(UPLOADS_DIR, filename);
-    if (!resolved.startsWith(`${UPLOADS_DIR}${path.sep}`)) continue;
+    const resolved = path.resolve(UPLOAD_DIR, filename);
+    if (!resolved.startsWith(`${UPLOAD_DIR}${path.sep}`)) continue;
     if (fs.existsSync(resolved)) {
       try {
         fs.unlinkSync(resolved);
@@ -319,8 +321,8 @@ const ALLOWED_IMAGE_MIMES = new Set([
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => {
-    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
-    cb(null, UPLOADS_DIR);
+    fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+    cb(null, UPLOAD_DIR);
   },
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname || '').toLowerCase();
@@ -361,7 +363,7 @@ app.use(express.json({ limit: '5mb' }));
 // Statically serve uploaded media
 app.use(
   '/uploads',
-  express.static(UPLOADS_DIR, {
+  express.static(UPLOAD_DIR, {
     maxAge: '7d',
     fallthrough: true,
   })
